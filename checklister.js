@@ -1,35 +1,19 @@
 const currentScript = document.currentScript;
-const libraryURL = currentScript.src;
 
 let hasChanges = false;
 
 // Inject styles
 const styles = `
-    #checklister-save {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        padding: 6px 14px;
-        border: none;
-        border-radius: 6px;
-        background: #15803D;
-        color: white;
-        font-size: 13px;
-        cursor: pointer;
-    }
 
-    #checklister-save[hidden]
-     {
-        display: none;
-    }
-    
 
-* {
-    box-sizing: border-box;
+html, body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -37,8 +21,6 @@ body {
     color: #222;
     background: #f8f9fa;
 }
-
-/* Top toolbar */
 
 #checklister-toolbar {
     display: flex;
@@ -56,13 +38,13 @@ body {
     font-weight: 600;
 }
 
-/* Main content */
-
 #checklister-content {
     flex: 1;
     display: flex;
-    padding: 24px;
-    min-height: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 60px);
+    padding: 16px;
 }
 
 #checklist-source {
@@ -70,24 +52,20 @@ body {
     width: 100%;
     min-width: 0;
     min-height: 400px;
-    padding: 20px;
     resize: none;
+    padding: 20px;
     border: 1px solid #ddd;
     border-radius: 8px;
     background: white;
-    color: #222;
-    font-family: "Consolas", "Monaco", monospace;
+    font-family: Consolas, monospace;
     font-size: 14px;
     line-height: 1.6;
-    outline: none;
-    overflow: auto;
 }
 
 #checklist-source:focus {
+    outline: none;
     border-color: #999;
 }
-
-/* Save button */
 
 #checklister-save {
     padding: 6px 14px;
@@ -143,10 +121,11 @@ async function save() {
   const script = htmlDocument.querySelector("#checklister-library");
 
   if (script.hasAttribute("src")) {
-    const libraryCode = await fetch(script.src).then((response) => response.text());
-
-    script.removeAttribute("src");
-    script.textContent = libraryCode;
+    const response = await fetch(script.src);
+    if (response.ok) {
+      script.removeAttribute("src");
+      script.textContent = await response.text();
+    }
   }
 
   const html = "<!DOCTYPE html>\n" + htmlDocument.outerHTML;
