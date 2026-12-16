@@ -38,10 +38,10 @@ Use #, ##, and ### for headings. Remember the space after the hashes.
 
 ## Personal
 [] Buy groceries
-```
+
 
 # is the document title, ## starts a new section, and ### is a smaller heading within a section.
-
+```
 Tables
 
 Tables start with ||. Separate columns using |.
