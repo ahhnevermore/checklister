@@ -61,13 +61,12 @@ Code blocks
 
 Use triple backticks to create a code block.
 
-````
+```
 ```js
 function hello() {
   console.log("Hello!");
 }
-````
+\`\`\`
 
 ```
 
-```
