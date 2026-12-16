@@ -11,17 +11,76 @@
       <div id="checklister-actions"></div>
     </header>
 
-    <main id="checklister-content">
-      <textarea id="checklist-source" spellcheck="false" hidden>
-# My Checklist
+    <textarea id="checklist-source" spellcheck="false" hidden>
+# Project Setup
 
 ## Preparation
 
-[ ] Set up the project
+[ ] Install dependencies
+
 [ ] Configure the database
-    </textarea
-      >
-    </main>
+
+Set up PostgreSQL.
+
+|| Setting | Value
+| Database | project_db
+| Port | 5432
+| Environment | Development
+
+
+## Development
+
+[ ] Build the frontend
+
+Create the initial layout.
+
+```js
+function hello() {
+    console.log("Hello world");
+}
+```
+
+Make sure the layout is responsive.
+
+
+[ ] Test the application
+
+### Deployment
+
+[ ] Deploy to production
+
+|| Task | Owner
+Authentication | Alex
+Security | Jake
+Deployment | Sam
+
+|| Name | Role | Status | Notes
+[ ] Alex | Developer | Active | Backend
+[ ] Sam | Designer | Active | UI
+
+[ ] Implement authentication
+|| Task | Owner
+Login | Alex
+Permissions | Jake
+
+Some additional notes.
+|| Implement security | Alex | Progress
+[ ] Encryption | Sam|NA
+Auditing | Jake|NA
+
+|| Task | Notes
+[]Database | `This cell contains
+[]multiple lines and | a pipe.`
+
+|| a | b| c 
+
+[ ] Implement API
+
+    This is another line belonging to the same row.
+    It can contain | pipes | too.
+
+    </textarea>
+
     <div id="checklist-view"></div>
     <script id="checklister-library" src="./checklister.js"></script>
   </body>
