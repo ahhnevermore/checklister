@@ -66,7 +66,8 @@ Use triple backticks to create a code block.
 function hello() {
   console.log("Hello!");
 }
-\`\`\`
+\```
 
+Slash not necessary but I can't get the markdown to work. You get it. Hopefully
 ```
 
