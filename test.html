@@ -8,10 +8,11 @@
   <body>
     <header id="checklister-toolbar">
       <h1 id="checklister-title">My Checklist</h1>
+      <div id="checklister-actions"></div>
     </header>
 
     <main id="checklister-content">
-      <textarea id="checklist-source" spellcheck="false">
+      <textarea id="checklist-source" spellcheck="false" hidden>
 # My Checklist
 
 ## Preparation
@@ -21,10 +22,7 @@
     </textarea
       >
     </main>
-
-    <script
-      id="checklister-library"
-      src="https://raw.githubusercontent.com/ahhnevermore/checklister/main/checklister.js"
-    ></script>
+    <div id="checklist-view"></div>
+    <script id="checklister-library" src="./checklister.js"></script>
   </body>
 </html>

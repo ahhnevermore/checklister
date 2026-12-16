@@ -1,10 +1,31 @@
 const currentScript = document.currentScript;
 
 let hasChanges = false;
+let isEditing = false;
 
 // Inject styles
 const styles = `
+:root {
+    color-scheme: dark;
 
+    --bg: #171717;
+    --surface: #222222;
+    --text: #eeeeee;
+    --border: #404040;
+    --focus: #777777;
+    --accent: #16a34a;
+}
+
+[data-theme="light"] {
+     color-scheme: light;
+
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #222222;
+    --border: #dddddd;
+    --focus: #999999;
+    --accent: #15803d;
+}
 
 html, body {
     width: 100%;
@@ -18,8 +39,9 @@ body {
     display: flex;
     flex-direction: column;
     font-family: system-ui, sans-serif;
-    color: #222;
-    background: #f8f9fa;
+    background: var(--bg);
+    color: var(--text);
+
 }
 
 #checklister-toolbar {
@@ -28,8 +50,8 @@ body {
     justify-content: space-between;
     padding: 12px 24px;
     min-height: 60px;
-    background: white;
-    border-bottom: 1px solid #ddd;
+     background: var(--surface);
+    border-bottom: 1px solid var(--border);
 }
 
 #checklister-title {
@@ -54,24 +76,25 @@ body {
     min-height: 400px;
     resize: none;
     padding: 20px;
-    border: 1px solid #ddd;
     border-radius: 8px;
-    background: white;
     font-family: Consolas, monospace;
     font-size: 14px;
     line-height: 1.6;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
 }
 
 #checklist-source:focus {
     outline: none;
-    border-color: #999;
+   border-color: var(--focus);
 }
 
 #checklister-save {
     padding: 6px 14px;
     border: none;
     border-radius: 6px;
-    background: #15803D;
+    background: var(--accent);
     color: white;
     font-size: 13px;
     cursor: pointer;
@@ -90,7 +113,34 @@ body {
         padding: 12px;
     }
 }
+    #checklister-theme {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+}
+* {
+    box-sizing: border-box;
+}
+    #checklister-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 
+#checklist-source,
+#checklist-view {
+    flex: 1;
+    min-width: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+ 
    
 `;
 
@@ -103,17 +153,50 @@ const button = document.createElement("button");
 button.id = "checklister-save";
 button.textContent = "Save";
 button.hidden = true;
-document.querySelector("#checklister-toolbar").appendChild(button);
+
+const themeButton = document.createElement("button");
+themeButton.id = "checklister-theme";
+themeButton.textContent = "☀";
+
+const modeButton = document.createElement("button");
+modeButton.id = "checklister-mode";
+modeButton.textContent = "Edit";
+
+const actions = document.querySelector("#checklister-actions");
+
+actions.appendChild(button);
+actions.appendChild(themeButton);
+actions.appendChild(modeButton);
+
+modeButton.addEventListener("click", () => {
+  isEditing = !isEditing;
+
+  source.hidden = !isEditing;
+  modeButton.textContent = isEditing ? "View" : "Edit";
+});
+
+themeButton.addEventListener("click", () => {
+  const isLight = document.documentElement.dataset.theme === "light";
+
+  document.documentElement.dataset.theme = isLight ? "dark" : "light";
+  themeButton.textContent = isLight ? "☀" : "☾";
+});
 
 function markChanged() {
   hasChanges = true;
   button.hidden = false;
+}
+function resizeSource() {
+  source.style.height = "auto";
+  source.style.height = source.scrollHeight + "px";
 }
 
 async function save() {
   const htmlDocument = document.documentElement.cloneNode(true);
 
   htmlDocument.querySelector("#checklister-save")?.remove();
+  htmlDocument.querySelector("#checklister-theme")?.remove();
+  htmlDocument.querySelector("#checklister-mode")?.remove();
 
   const clonedSource = htmlDocument.querySelector("#checklist-source");
   clonedSource.textContent = source.value;
@@ -151,3 +234,7 @@ currentScript.id = "checklister-library";
 const source = document.querySelector("#checklist-source");
 
 source.addEventListener("input", markChanged);
+source.addEventListener("input", resizeSource);
+resizeSource();
+
+
